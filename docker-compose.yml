@@ -1,3 +1,5 @@
+name: kontur-portal
+
 services:
   portal:
     build: .

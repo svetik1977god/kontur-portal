@@ -1,0 +1,22 @@
+services:
+  portal:
+    build: .
+    image: kontur-portal:local
+    container_name: kontur-portal
+    init: true
+    stdin_open: true
+    tty: true
+    ports:
+      - "127.0.0.1:8775:8775"
+    volumes:
+      - kontur-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8775/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  kontur-data:

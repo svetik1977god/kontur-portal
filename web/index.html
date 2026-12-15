@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Студия «Контур» — учебный клиентский портал</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="training">Учебный проект · только вымышленные данные · работает на этом компьютере</div>
+<header>
+  <a class="brand" href="/">Контур <span>студия цифровых проектов</span></a>
+  <div id="identity"></div>
+  <button id="logout" type="button" hidden>Выйти</button>
+</header>
+<main>
+  <div id="notice" role="status" aria-live="polite"></div>
+
+  <section id="auth-view">
+    <p class="kicker">ЛИЧНЫЙ КАБИНЕТ / УЧЕБНЫЙ ПОРТАЛ</p>
+    <h1>Ваши проекты.<br>Один спокойный кабинет.</h1>
+    <p class="lead">Заявки, этапы работы и переписка с оператором — рядом с каждой задачей.</p>
+
+    <div class="auth-card">
+      <div class="tabs" role="tablist" aria-label="Вход или регистрация">
+        <button type="button" class="tab" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">Вход</button>
+        <button type="button" class="tab" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">Регистрация</button>
+      </div>
+
+      <section id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+        <form id="login-form" novalidate>
+          <h2>Вход по паролю</h2>
+          <label for="login">Логин</label>
+          <input id="login" name="login" autocomplete="username" maxlength="80" required aria-describedby="login-hint login-error">
+          <span id="login-hint" class="hint">Например, client-a. Пароль вы задали при первом запуске сервера.</span>
+          <p id="login-error" class="error" role="alert"></p>
+
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required aria-describedby="password-error">
+          <p id="password-error" class="error" role="alert"></p>
+
+          <p id="login-form-error" class="error" role="alert"></p>
+          <button class="primary" type="submit">Войти</button>
+        </form>
+        <p class="switch">
+          <button type="button" class="link" id="to-code-login">Войти по коду из письма</button>
+          <span class="hint">Код приходит на почту, если вход зарегистрирован.</span>
+        </p>
+      </section>
+
+      <section id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <form id="register-form" novalidate>
+          <h2>Регистрация клиента</h2>
+          <p class="hint">Сервер отправит код на почту. Пароль в письме не отправляется — так безопаснее.</p>
+
+          <label for="reg-login">Логин</label>
+          <input id="reg-login" name="login" autocomplete="username" maxlength="32" required aria-describedby="reg-login-hint reg-login-error">
+          <span id="reg-login-hint" class="hint">3–32 символа: латиница, цифры, точка, дефис, подчёркивание.</span>
+          <p id="reg-login-error" class="error" role="alert"></p>
+
+          <label for="reg-email">Почта</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="reg-email-hint reg-email-error">
+          <span id="reg-email-hint" class="hint">Вымышленный адрес вида name@example.ru.</span>
+          <p id="reg-email-error" class="error" role="alert"></p>
+
+          <label for="reg-password">Пароль</label>
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" maxlength="200" required aria-describedby="reg-password-hint reg-password-error">
+          <span id="reg-password-hint" class="hint">От 10 до 200 символов. Не используйте пароль от настоящих аккаунтов.</span>
+          <p id="reg-password-error" class="error" role="alert"></p>
+
+          <label for="reg-password-repeat">Повторите пароль</label>
+          <input id="reg-password-repeat" name="password_repeat" type="password" autocomplete="new-password" maxlength="200" required aria-describedby="reg-password-repeat-error">
+          <p id="reg-password-repeat-error" class="error" role="alert"></p>
+
+          <p id="register-form-error" class="error" role="alert"></p>
+          <button class="primary" type="submit">Получить код на почту</button>
+        </form>
+      </section>
+
+      <section id="panel-code" role="tabpanel" hidden>
+        <form id="code-form" novalidate>
+          <h2 id="code-title">Введите код из письма</h2>
+          <p class="hint" id="code-target"></p>
+          <p class="hint" id="code-delivery" hidden></p>
+
+          <label for="code">Код из письма</label>
+          <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required aria-describedby="code-hint code-error">
+          <span id="code-hint" class="hint">Шесть цифр. Код действует 10 минут и срабатывает один раз.</span>
+          <p id="code-error" class="error" role="alert"></p>
+
+          <p id="code-form-error" class="error" role="alert"></p>
+          <button class="primary" type="submit">Подтвердить и войти</button>
+        </form>
+        <p class="switch"><button type="button" class="link" id="code-back">Назад ко входу</button></p>
+      </section>
+    </div>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="heading">
+      <div>
+        <p class="kicker">ЛИЧНЫЙ КАБИНЕТ</p>
+        <h1 id="dash-title">Мои заявки</h1>
+      </div>
+      <div class="actions">
+        <button type="button" id="new-request">Новая заявка</button>
+        <button type="button" id="refresh">Обновить</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <aside>
+        <label for="filter">Показать заявки</label>
+        <select id="filter">
+          <option value="">Все статусы</option>
+          <option value="new">Новая</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Готово</option>
+        </select>
+        <p id="list-state" role="status"></p>
+        <div id="request-list" aria-label="Список заявок"></div>
+      </aside>
+
+      <div class="detail-column">
+        <section id="create-panel" class="panel" hidden>
+          <h2>Новая заявка</h2>
+          <form id="create-form" novalidate>
+            <label for="title">Тема</label>
+            <input id="title" name="title" maxlength="80" required aria-describedby="title-hint title-error">
+            <span id="title-hint" class="hint">От 3 до 80 символов</span>
+            <p id="title-error" class="error" role="alert"></p>
+
+            <label for="body">Что нужно сделать</label>
+            <textarea id="body" name="body" rows="4" maxlength="2000" required aria-describedby="body-hint body-error"></textarea>
+            <span id="body-hint" class="hint">От 10 до 2000 символов</span>
+            <p id="body-error" class="error" role="alert"></p>
+
+            <p id="create-form-error" class="error" role="alert"></p>
+            <button class="primary" type="submit">Создать заявку</button>
+          </form>
+        </section>
+
+        <section id="detail" class="panel" hidden>
+          <div class="heading">
+            <h2 id="detail-title"></h2>
+            <span id="detail-status" class="badge"></span>
+          </div>
+          <p id="detail-body" class="user-text"></p>
+          <p id="owner" class="hint"></p>
+
+          <div id="status-panel" hidden>
+            <button type="button" id="advance" class="primary"></button>
+            <p class="hint">Только следующий шаг: Новая → В работе → Готово</p>
+          </div>
+
+          <h3>История статусов</h3>
+          <ol id="history"></ol>
+
+          <h3>Сообщения по заявке</h3>
+          <div id="messages"></div>
+          <form id="message-form" novalidate>
+            <label for="text">Ваше сообщение</label>
+            <textarea id="text" name="text" rows="3" maxlength="1000" required aria-describedby="text-hint text-error"></textarea>
+            <span id="text-hint" class="hint">От 1 до 1000 символов</span>
+            <p id="text-error" class="error" role="alert"></p>
+            <p id="message-form-error" class="error" role="alert"></p>
+            <button class="primary" type="submit">Отправить сообщение</button>
+          </form>
+          <p id="closed" class="hint" hidden>Заявка завершена. Переписка доступна для чтения.</p>
+        </section>
+
+        <section id="users-panel" class="panel" hidden>
+          <h2>Пользователи портала</h2>
+          <p class="hint">Оператор может выдать расширенную роль или удалить нового пользователя без заявок.</p>
+          <p id="users-state" role="status"></p>
+          <div class="table-wrap">
+            <table class="users-table">
+              <caption class="hint">Список всех учебных входов</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Логин</th>
+                  <th scope="col">Имя</th>
+                  <th scope="col">Роль</th>
+                  <th scope="col">Почта</th>
+                  <th scope="col">Заявок</th>
+                  <th scope="col">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Учебная студия «Контур» · вымышленные данные · обновляйте список кнопкой «Обновить»</footer>
+</body>
+</html>
